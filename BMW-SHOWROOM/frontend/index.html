@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BMW Inspired Showroom</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                BMW
+            </div>
+
+            <span>BMW SHOWROOM</span>
+
+        </div>
+
+
+        <div class="nav-links">
+
+            <a href="#home">Home</a>
+
+            <a href="#models">Models</a>
+
+            <a href="#categories">Categories</a>
+
+            <a href="#models"
+               onclick="filterCars('Electric')">
+                Electric
+            </a>
+
+            <a href="#models"
+               onclick="filterCars('M Series')">
+                M Series
+            </a>
+
+            <a href="#models"
+               onclick="filterCars('Luxury')">
+                Luxury
+            </a>
+
+            <a href="#about">About</a>
+
+        </div>
+
+
+        <div class="nav-right">
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search BMW models...">
+
+                <button
+                    id="searchButton"
+                    onclick="searchCars()">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </button>
+
+            </div>
+
+
+            <button
+                class="cart-button"
+                onclick="openCart()">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                <span id="cartCount">0</span>
+
+            </button>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="hero-small">
+                SHEER DRIVING EXPERIENCE
+            </p>
+
+
+            <h1>
+
+                THE ULTIMATE
+
+                <br>
+
+                DRIVING MACHINE
+
+            </h1>
+
+
+            <p class="hero-description">
+
+                Explore luxury, performance,
+                innovation and the future of mobility.
+
+            </p>
+
+
+            <button
+                class="primary-button"
+                onclick="document.getElementById('models').scrollIntoView({behavior:'smooth'})">
+
+                Explore Models
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= STATS ================= -->
+
+    <section class="stats-section">
+
+        <div class="stat">
+
+            <h2>20+</h2>
+
+            <p>BMW Models</p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <h2>5</h2>
+
+            <p>Categories</p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <h2>4.8★</h2>
+
+            <p>Average Rating</p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <h2>Premium</h2>
+
+            <p>Experience</p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= CATEGORIES ================= -->
+
+    <section
+        class="categories-section"
+        id="categories">
+
+        <div class="section-header">
+
+            <p>EXPLORE</p>
+
+            <h2>CHOOSE YOUR CATEGORY</h2>
+
+            <span>
+                Find the BMW that matches your lifestyle.
+            </span>
+
+        </div>
+
+
+        <div class="category-grid">
+
+
+            <div
+                class="category-card"
+                onclick="filterCars('SUV')">
+
+                <i class="fa-solid fa-car-side"></i>
+
+                <h3>SUV</h3>
+
+                <p>BMW X Series</p>
+
+            </div>
+
+
+            <div
+                class="category-card"
+                onclick="filterCars('Sedan')">
+
+                <i class="fa-solid fa-car"></i>
+
+                <h3>SEDAN</h3>
+
+                <p>Luxury and Comfort</p>
+
+            </div>
+
+
+            <div
+                class="category-card"
+                onclick="filterCars('Electric')">
+
+                <i class="fa-solid fa-bolt"></i>
+
+                <h3>ELECTRIC</h3>
+
+                <p>BMW i Series</p>
+
+            </div>
+
+
+            <div
+                class="category-card"
+                onclick="filterCars('M Series')">
+
+                <i class="fa-solid fa-gauge-high"></i>
+
+                <h3>M SERIES</h3>
+
+                <p>Pure Performance</p>
+
+            </div>
+
+
+            <div
+                class="category-card"
+                onclick="filterCars('Luxury')">
+
+                <i class="fa-solid fa-gem"></i>
+
+                <h3>LUXURY</h3>
+
+                <p>Premium Experience</p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= FILTER ================= -->
+
+    <section class="filter-section">
+
+        <div class="filter-buttons">
+
+            <button
+                class="filter-btn active"
+                onclick="filterCars('All')">
+
+                All Models
+
+            </button>
+
+
+            <button
+                class="filter-btn"
+                onclick="filterCars('SUV')">
+
+                SUV
+
+            </button>
+
+
+            <button
+                class="filter-btn"
+                onclick="filterCars('Sedan')">
+
+                Sedan
+
+            </button>
+
+
+            <button
+                class="filter-btn"
+                onclick="filterCars('Electric')">
+
+                Electric
+
+            </button>
+
+
+            <button
+                class="filter-btn"
+                onclick="filterCars('M Series')">
+
+                M Series
+
+            </button>
+
+
+            <button
+                class="filter-btn"
+                onclick="filterCars('Luxury')">
+
+                Luxury
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= CAR MODELS ================= -->
+
+    <section
+        class="models-section"
+        id="models">
+
+        <div class="section-header">
+
+            <p>OUR COLLECTION</p>
+
+            <h2>EXPLORE BMW MODELS</h2>
+
+            <span>
+                Browse our premium collection.
+            </span>
+
+        </div>
+
+
+        <!-- Cars are dynamically inserted here by script.js -->
+
+        <div
+            class="car-grid"
+            id="carContainer">
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= ABOUT ================= -->
+
+    <section
+        class="about-section"
+        id="about">
+
+        <div class="about-content">
+
+            <p>ABOUT THE PROJECT</p>
+
+            <h2>
+                LUXURY MEETS TECHNOLOGY
+            </h2>
+
+            <p>
+
+                A full-stack digital car showroom
+                featuring model discovery, search,
+                cart management and booking form validation.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div>
+
+            <h3>BMW SHOWROOM</h3>
+
+            <p>
+                BMW-Inspired Digital Car Showroom Project.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h4>Explore</h4>
+
+            <p>Models</p>
+
+            <p>Electric</p>
+
+            <p>M Series</p>
+
+            <p>Luxury</p>
+
+        </div>
+
+
+        <div>
+
+            <h4>Contact</h4>
+
+            <p>Chennai, India</p>
+
+            <p>
+                showroom@example.com
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- ================= DETAILS MODAL ================= -->
+
+    <div
+        class="modal"
+        id="detailsModal">
+
+        <div class="modal-box details-modal">
+
+            <span
+                class="close"
+                onclick="closeDetails()">
+
+                &times;
+
+            </span>
+
+
+            <div id="carDetailsContent">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= CART MODAL ================= -->
+
+    <div
+        class="modal"
+        id="cartModal">
+
+        <div class="modal-box">
+
+            <span
+                class="close"
+                onclick="closeCart()">
+
+                &times;
+
+            </span>
+
+
+            <h2>Your Cart</h2>
+
+            <br>
+
+
+            <div id="cartItems">
+
+            </div>
+
+
+            <div class="cart-bottom">
+
+                <h3>
+
+                    Total:
+
+                    <span id="cartTotal">
+                        ₹0
+                    </span>
+
+                </h3>
+
+                <br>
+
+
+                <button
+                    class="primary-button"
+                    onclick="proceedToBooking()">
+
+                    Proceed to Booking
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= BOOKING MODAL ================= -->
+
+    <div
+        class="modal"
+        id="bookingModal">
+
+        <div class="modal-box booking-box">
+
+            <span
+                class="close"
+                onclick="closeBooking()">
+
+                &times;
+
+            </span>
+
+
+            <h2>Book Your BMW</h2>
+
+
+            <p
+                class="selected-car"
+                id="selectedCarText">
+
+            </p>
+
+
+            <!-- IMPORTANT: submitBooking(event) -->
+
+            <form
+                id="bookingForm"
+                onsubmit="submitBooking(event)">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Full Name
+                    </label>
+
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your full name"
+                        required>
+
+
+                    <small id="nameError"></small>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label>
+                        Email Address
+                    </label>
+
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="example@email.com"
+                        required>
+
+
+                    <small id="emailError"></small>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label>
+                        Phone Number
+                    </label>
+
+
+                    <input
+                        type="text"
+                        id="phone"
+                        maxlength="10"
+                        placeholder="Enter 10 digit number"
+                        required>
+
+
+                    <small id="phoneError"></small>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label>
+                        Address
+                    </label>
+
+
+                    <textarea
+                        id="address"
+                        placeholder="Enter your complete address"
+                        required></textarea>
+
+
+                    <small id="addressError"></small>
+
+                </div>
+
+
+
+                <div class="two-column">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            City
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="city"
+                            placeholder="Enter city"
+                            required>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Pincode
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="pincode"
+                            maxlength="6"
+                            placeholder="Enter pincode"
+                            required>
+
+
+                        <small id="pincodeError"></small>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label>
+                        Preferred Test Drive Date
+                    </label>
+
+
+                    <input
+                        type="date"
+                        id="testDriveDate"
+                        required>
+
+
+                    <small id="dateError"></small>
+
+                </div>
+
+
+
+                <button
+                    type="submit"
+                    class="primary-button full-button">
+
+                    Confirm Booking
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= SUCCESS MODAL ================= -->
+
+    <div
+        class="modal"
+        id="successModal">
+
+        <div class="success-box">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            <h2>
+                Booking Successful!
+            </h2>
+
+
+            <p>
+
+                Your booking request has been submitted successfully.
+
+            </p>
+
+
+            <button
+                class="primary-button"
+                onclick="closeSuccess()">
+
+                Continue Exploring
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
